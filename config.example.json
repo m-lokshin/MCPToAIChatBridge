@@ -1,0 +1,26 @@
+{
+  "chromeDebugUrl": "http://127.0.0.1:9222",
+  "tabUrlContains": "chatgpt.com",
+  "pollIntervalMs": 1500,
+  "injectToolCatalogOnStart": true,
+  "chat": {
+    "pageTextSelector": "body",
+    "inputSelector": "#prompt-textarea, textarea[data-id], div[contenteditable='true'], textarea",
+    "submitWithEnter": true
+  },
+  "mcpServer": {
+    "command": "java",
+    "args": [
+      "-jar",
+      "postgres-mcp-server-1.0.0-SNAPSHOT.jar"
+    ],
+    "env": {
+      "PGHOST": "localhost",
+      "PGPORT": "5432",
+      "PGDATABASE": "database",
+      "PGUSER": "postgres",
+      "PGPASSWORD": "password"
+    },
+    "catalogIntro": "Если тебе понадобится в дальнейшем информация о БД, то спрашивай меня как будто я MCP-сервер в формате ниже. Не переспрашивай сейчас о корректности формата."
+  }
+}
